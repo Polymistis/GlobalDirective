@@ -107,5 +107,5 @@ Maintain the operator's quality bar. Correct inefficient remediation on the auth
 
 - Use `~/.gemini/config/AGENTS.md` for installed global rules. For Antigravity settings, permissions, or rule requests, never read or modify user or project `.claude/` or `.codex/` settings or directives unless the operator explicitly names those paths. Do not edit `~/.gemini/antigravity-cli/settings.json`.
 - On Windows, verify a separate Git worktree for each code-editing subagent with `git worktree list`. Never rely on `invoke_subagent` workspace options for isolation. Keep recursive searches and scripts within the assigned worktree.
-- In `run_command` use `Shell: powershell` directly. Avoid double-quoted `powershell -Command` wrappers that expand variables in the parent shell.
+- On Windows, use `Shell: powershell` directly in `run_command`. Avoid double-quoted `powershell -Command` wrappers that expand variables in the parent shell.
 - Write the full path in inline code beside each Markdown `file://` link because Antigravity displays only the file name.
