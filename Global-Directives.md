@@ -61,7 +61,9 @@ Supporting code is code built to aid a change rather than to form part of the pr
 - Experiments: Establish the expected decision value and cheapest sufficient evaluation before starting. Stop candidates that lack a credible path to meaningful improvement.
 - Gate submissions: Where a project uses a cross-review gate, submit meaningful, reviewable changes. Preserve mandatory safety and review requirements while rejecting low-value work before the expensive process begins: rejected work is dropped or reworked, never committed outside the gate.
 - Operator requests: The experiment and gate-submission value criteria apply to choices a session makes within approved scope. Work the operator explicitly requested or an approved plan names is exempt from those criteria only: flag risk once and proceed. Every other directive, including mandatory gate review, still applies.
-- Stage only submission-ready work immediately before commit; never park unfinished work in the index. Keep shared/integration checkouts, including `main`/`master`, free of staged and unstaged changes. Keep unfinished work on a branch in an isolated worktree; review through uncommitted scope without staging.
+- Keep development, builds, review iterations, and fixes on a branch in an isolated worktree. Never modify another session's isolated worktree. Review uncommitted changes without staging. Stage only submission-ready work immediately before commit.
+- Keep shared checkouts (`main`/`master`) clean except during final landing. Only the lead session may land work in the canonical checkout. Verify the destination branch and base, apply only the finished public and private changes, and run the project commit workflow there. Preserve unrelated files and staging. Resolve conflicts in isolation. With the central cross-review gate, target the destination checkout, select explicit paths, and require fresh review there. Never advance a gated branch outside the gate.
+- Verify the landed changes and checkout state. On rejection, withdraw only the session's own pending changes after verifying no intervening edits, then revise in isolation. Preserve interrupted gate state for project recovery.
 
 ## Consent and safety
 
@@ -100,3 +102,10 @@ Maintain the operator's quality bar. Correct inefficient remediation on the auth
 - Codex: reserve `AGENTS.override.md` for temporary or scope-specific replacements. Respect nested `AGENTS.md` files; guidance closer to the working directory takes precedence.
 - Before modifying Codex or Claude Code configuration, hooks, plugins, marketplace files, or hook scripts, use applicable configuration guidance when available and check the tool's official documentation, configuration references, local schemas, or existing examples. Check the schema, validate, then write.
 - Claude Code: when manual execution of a hook-blocked command is appropriate, suggest the `!` prefix. The deletion-safeguard bypass ban still applies.
+
+### Antigravity (Gemini) only
+
+- Use `~/.gemini/config/AGENTS.md` for installed global rules. For Antigravity settings, permissions, or rule requests, never read or modify user or project `.claude/` or `.codex/` settings or directives unless the operator explicitly names those paths. Do not edit `~/.gemini/antigravity-cli/settings.json`.
+- On Windows, verify a separate Git worktree for each code-editing subagent with `git worktree list`. Never rely on `invoke_subagent` workspace options for isolation. Keep recursive searches and scripts within the assigned worktree.
+- In `run_command` use `Shell: powershell` directly. Avoid double-quoted `powershell -Command` wrappers that expand variables in the parent shell.
+- Write the full path in inline code beside each Markdown `file://` link because Antigravity displays only the file name.

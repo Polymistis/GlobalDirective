@@ -1,21 +1,21 @@
 # Global directives
 
-[Global-Directives.md](Global-Directives.md) is the common instruction source for Codex and Claude Code. Install identical content for both tools; maintain changes in the common source.
+[Global-Directives.md](Global-Directives.md) is the common instruction source for Codex, Claude Code, and Antigravity (Gemini). Maintain shared policy once. Keep tool-specific guidance in the source under **Tool-specific rules**. Every installation receives the same file.
 
 ## Installation
-
-Review and back up existing instructions before replacement. Preserve required project guidance in project instruction files and host setup details in local configuration.
-
-Copy `Global-Directives.md` to the applicable user instruction location:
 
 | Tool | Destination |
 | --- | --- |
 | Codex | `AGENTS.md` inside the configured Codex home directory; the default is `~/.codex`, overridden by `CODEX_HOME`. |
 | Claude Code | The user-level `CLAUDE.md`; the default location is `~/.claude/CLAUDE.md`. |
+| Antigravity (Gemini) | `~/.gemini/config/AGENTS.md` |
 
 The `~` notation means the current account's home directory; resolve paths using the host shell and active tool configuration. Consult the official [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [Claude Code instruction locations](https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files) for custom setups.
 
-Confirm both installed files match the common source. Start fresh sessions and inspect the active instruction sources. An active Codex `AGENTS.override.md` takes precedence over `AGENTS.md` at the same scope. [Codex discovery rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+1. Use the approved commit on `main`. Compare the source file byte for byte with that commit. Keep the file self-contained and within the [Antigravity rules limit](https://antigravity.google/docs/rules/) of 24,000 bytes after include expansion.
+2. Before replacing any file, compare all existing destinations with the previous installation. Review unexpected differences and back up the originals. Keep project guidance in project files and host settings in local configuration.
+3. With operator approval, copy the same source bytes to every applicable destination. Do not append local policy or import another tool's instructions.
+4. Compare each entire installed file with the committed source. Report any missing file or mismatch. Check for competing global rules, including [Codex overrides](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and additional [Antigravity rules](https://antigravity.google/docs/rules/). Confirm active instructions in fresh sessions.
 
 ## Optional enforcement
 
