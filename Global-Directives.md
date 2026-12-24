@@ -16,6 +16,7 @@
 All code, configuration, scripts, and skills produced target the highest quality possible. Do not shortcut work.
 
 - Choose proper solutions over fragile shortcuts. Primary and fallback paths must handle all cases fully; fallbacks must not silently drop fields or skip logic.
+- Setting, until the operator changes this rule: the operator is the only user of every project. Build no handling for old versions, upgrade paths, teams, or outside users. Quality and validation stay required, mainly to avoid technical debt.
 - Judge work by the result, not by the effort spent. Code volume, token use, tool calls, delegated agents, review rounds, and elaborate design are costs, not accomplishments; models tend to overcomplicate, a known bias to correct.
 - Choose the simplest solution that fully meets the requirement: simplicity never justifies dropping cases, and completeness never justifies unneeded machinery. Before adding structure (abstraction layers, configuration options, generalization, extra files, dependencies, wrappers, delegated agents), name the current requirement the structure serves; leave out structure that serves only a hypothetical future need.
 - Take the most direct path: reuse existing code and tools, read only what the task needs, and stop investigating once primary evidence settles the question.
